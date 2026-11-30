@@ -12,7 +12,10 @@ query data ($id: Int) {
       Name
       Name_en
       DistrictListViaLocation_id (joinType: INNER) {
-        BuildingListViaDistrict_id (joinType: INNER) {
+        BuildingListViaDistrict_id (
+          joinType: INNER
+          where: { Building_type_id: { LT: 3 } }
+        ) {
           ResourceListViaBuilding_id (
             joinType: INNER
             where: { 
